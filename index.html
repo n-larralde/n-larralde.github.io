@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolas Larralde · Développeur outils et temps réel</title>
+<meta name="claude:search" content="Portfolio d'un développeur de jeux vidéo et d'outils temps réel basé à Montréal. Fiches de projets professionnels et scolaires avec visuels, vidéos, technologies et liens, puis parcours, compétences et contact. Page sombre, mobile d'abord, inspirée des interfaces de jeu.">
+<meta name="description" content="Nicolas Larralde, développeur outils et applications temps réel à Montréal : C# .NET, Unity, Unreal Engine 5. Projets, parcours et contact.">
+<meta property="og:title" content="Nicolas Larralde · Développeur outils et temps réel">
+<meta property="og:description" content="C# .NET · Unity · Unreal Engine 5 · Montréal">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top">
+  <a class="brand" href="#top">N. Larralde</a>
+  <div class="links">
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <p class="kicker">Montréal, QC</p>
+    <h1>Nicolas Larralde</h1>
+    <p class="role">Développeur outils &amp; applications temps réel</p>
+    <p class="stack-line">C# .NET · Unity · Unreal Engine 5</p>
+    <p class="lede">Développeur de niveau intermédiaire, avec trois à quatre ans d'expérience en jeu vidéo et en visualisation 3D temps réel, après une expérience plus ancienne en développement web. Je travaille surtout sur les outils internes, les pipelines automatisés, l'intégration de systèmes et l'optimisation des performances.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn" href="#contact">Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <img class="a1" src="assets/img/final-survivors-1.jpg" alt="">
+    <img class="a2" src="assets/img/detective-1.jpg" alt="">
+    <img class="a3" src="assets/img/enigma-1.jpg" alt="">
+  </div>
+</header>
+
+<section class="band facts" aria-label="En bref">
+  <div class="wrap facts-row">
+    <div><strong>3 à 4 ans</strong><span>en jeu vidéo et 3D temps réel</span></div>
+    <div><strong>UE5 · Unity · Godot · Roblox</strong><span>moteurs utilisés</span></div>
+    <div><strong>iOS/Android · Windows · WebGL · PS4/PS5</strong><span>plateformes</span></div>
+  </div>
+</section>
+
+<main>
+<section id="projets" class="wrap">
+  <h2>Projets professionnels</h2>
+  <div class="grid">
+
+    <article class="card">
+      <div class="media yt" data-yt="5o_nsJeSC54" data-label="Smurfs Touched"></div>
+      <div class="body">
+        <h3>Smurfs Touched</h3>
+        <p class="meta">Orka Games · Programmeur Unreal · nov. 2024 – janv. 2026</p>
+        <p>Jeu mobile casual sous Unreal Engine 5, en live-ops. Équipe de 10, sprints de deux semaines.</p>
+        <ul>
+          <li>Système de décoration du village : API, interface, backend JavaScript et outils éditeur.</li>
+          <li>Pipeline automatisé pour ajouter des décorations sans intervention d'un programmeur.</li>
+          <li>Fonctionnalités live-ops : contenu, événements, mini-jeux et interfaces.</li>
+          <li>Correction de problèmes de performance (objets instanciés et redimensionnés inutilement) et d'artefacts de chargement de shaders sur iOS.</li>
+        </ul>
+        <p class="tags"><span>UE5</span><span>Blueprints</span><span>C++</span><span>UMG</span><span>Niagara</span><span>JavaScript</span><span>iOS/Android</span></p>
+        <p class="more"><a href="https://orkagames.com/smurfs-touched-fr/" target="_blank" rel="noopener">Site du jeu</a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media yt" data-yt="4QVcNETXj4Y" data-label="TotalYmage"></div>
+      <div class="body">
+        <h3>TotalYmage</h3>
+        <p class="meta">Triple Boris · Programmeur Unity · oct. 2023 – nov. 2024</p>
+        <p>Jumeau vidéo 360° pour installations industrielles, sous Unity. Équipe de deux à trois développeurs.</p>
+        <ul>
+          <li>Maintenance et refactorisation de l'application en production (interface et logique métier).</li>
+          <li>Optimisation des performances et de la mémoire sur Windows et WebGL.</li>
+          <li>Temps de chargement réduits grâce au multithreading.</li>
+          <li>Déploiement du client Windows autonome et du build WebGL.</li>
+        </ul>
+        <p class="tags"><span>Unity</span><span>C#</span><span>WebGL</span><span>Windows</span><span>Perforce</span></p>
+        <p class="more"><a href="https://totalymage.com/" target="_blank" rel="noopener">Site du produit</a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media yt" data-yt="ks48tFiAgb0" data-label="Where is Billy"></div>
+      <div class="body">
+        <h3>Where is Billy</h3>
+        <p class="meta">Triple Boris · Portage console · environ 2 mois</p>
+        <p>Portage d'un jeu Unity vers PS4 et PS5 avec le SDK PlayStation.</p>
+        <ul>
+          <li>Builds multiplateformes.</li>
+          <li>Recherche et correction des bugs propres aux consoles Sony.</li>
+        </ul>
+        <p class="tags"><span>Unity</span><span>C#</span><span>SDK PlayStation</span><span>PS4/PS5</span></p>
+        <p class="more"><a href="https://www.whereisbillygame.com/fr-FR" target="_blank" rel="noopener">Site du jeu</a><a href="https://store.steampowered.com/app/2228710/Where_is_Billy/" target="_blank" rel="noopener">Steam</a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media shots">
+        <img src="assets/img/enigma-1.jpg" alt="Enigma : fenêtre d'alerte d'un build en échec, avec boutons Fixed, Will Fix et Not Me" loading="lazy">
+        <img src="assets/img/enigma-2.jpg" alt="Enigma : liste des projets suivis avec leur statut de build" loading="lazy">
+      </div>
+      <div class="body">
+        <h3>Enigma</h3>
+        <p class="meta">WB Games Montréal · Programmeur d'outils (stage) · avr. – oct. 2023</p>
+        <p>Outil interne de suivi des builds (CI/CD), conçu et développé pendant mon stage.</p>
+        <ul>
+          <li>Outil client/serveur en C# .NET relié à l'API TeamCity.</li>
+          <li>Notification en temps réel (WPF) des développeurs dont le changelist a fait échouer un build, par une fenêtre obligatoire sur leur poste.</li>
+          <li>Conception du backend et de l'architecture de communication client/serveur.</li>
+          <li>Installation automatique sur les postes Windows du réseau.</li>
+        </ul>
+        <p class="tags"><span>C# .NET</span><span>WPF/XAML</span><span>API TeamCity</span><span>Windows</span></p>
+      </div>
+    </article>
+
+  </div>
+
+  <h2>Projets d'école et game jams</h2>
+  <div class="grid">
+
+    <article class="card">
+      <div class="body">
+        <h3>Zombie Apocalypse</h3>
+        <p class="meta">Collège de Bois-de-Boulogne · janv. – mars 2023 · équipe de 5</p>
+        <p>Prototype de twin-stick shooter dans un univers post-apocalyptique, sous Unreal Engine 5.1. Projet final du cours « Utilisation d'un moteur de jeu 3 ».</p>
+        <p>Mon rôle : level design. Mes commits sur le dépôt montrent aussi :</p>
+        <ul>
+          <li>Éclairage et collisions des décors.</li>
+          <li>Caisses destructibles avec apparition aléatoire de trousses de soin et d'armes.</li>
+          <li>Composant de santé en C++.</li>
+        </ul>
+        <p class="tags"><span>Unreal Engine 5</span><span>C++</span><span>Blueprints</span></p>
+        <p class="more"><a href="https://github.com/n-larralde/H23_UEJ3_Equipe04" target="_blank" rel="noopener">Code sur GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media shots">
+        <img src="assets/img/final-survivors-1.jpg" alt="Final Survivors : vue de jeu avec score, barres de vie et ennemis" loading="lazy">
+        <img src="assets/img/final-survivors-2.jpg" alt="Final Survivors : écran titre" loading="lazy">
+      </div>
+      <div class="body">
+        <h3>Final Survivors</h3>
+        <p class="meta">Projet de fin d'études · 12 semaines · équipe de 5</p>
+        <p>Un bullet hell où vous incarnez un survivant après une apocalypse. L'IA a pris le contrôle de la planète et cherche à exterminer ce qu'il reste de l'humanité. Choisissez votre personnage et survivez le plus longtemps possible dans cet enfer mécanique.</p>
+        <p>Mon rôle : programmation, avec Jacques Loiselle.</p>
+        <ul>
+          <li>Contrôle du personnage et caméra (3C).</li>
+          <li>Animations des personnages.</li>
+          <li>Cycle jour/nuit.</li>
+          <li>Transparence des bâtiments.</li>
+          <li>Intégration des ennemis et des assets.</li>
+        </ul>
+        <p class="small">Contraintes imposées : univers post-apocalyptique, arcade, pièce secrète, évolution négative, cycle jour/nuit.</p>
+        <p class="small">Avec Jacques Loiselle, Marie-Pier Boucher, Tommy Aubin et Alexandre Perreault.</p>
+        <p class="tags"><span>Unity</span><span>C#</span></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media shots">
+        <img src="assets/img/detective-1.jpg" alt="Détective : le détective sur une scène de crime, devant une voiture de police" loading="lazy">
+      </div>
+      <div class="body">
+        <h3>Détective</h3>
+        <p class="meta">Game jam · 2 semaines · avec Tara Belhumeur</p>
+        <p>Un jeu d'enquête : collectez des indices pour retrouver le suspect parmi les personnes présentes. Un personnage ne donne d'indices sur un criminel que s'il a assisté à la scène, et certains peuvent mentir.</p>
+        <p>Mon rôle : la moitié du projet, avec Tara Belhumeur.</p>
+        <ul>
+          <li>Contrôle du personnage et caméra (3C).</li>
+          <li>Système de dialogue et interface.</li>
+          <li>IA des personnages non joueurs.</li>
+          <li>Système d'indices.</li>
+          <li>Level design.</li>
+        </ul>
+        <p class="small">Contraintes imposées : pas de physique, pas de collisions, pas de son.</p>
+        <p class="tags"><span>Unity</span><span>C#</span></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="body">
+        <h3>Human Kindly Fall</h3>
+        <p class="meta">Game jam · 2 semaines · avec Robby Seguin</p>
+        <p>Un jeu de physique où le joueur contrôle un personnage ragdoll déformable. Le but est de traverser chaque niveau jusqu'à l'arrivée, malgré des pièges et des énigmes simples qui freinent la progression.</p>
+        <p>Mon rôle : principalement le système de ragdoll, ainsi que le contrôle du personnage et la caméra (3C).</p>
+        <p class="tags"><span>Unity</span><span>C#</span><span>Physique</span></p>
+      </div>
+    </article>
+
+
+  </div>
+
+  <h2>Projets personnels</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="body">
+        <h3>Jeu d'horreur coopératif</h3>
+        <p class="meta">Godot 4 · à deux · en cours depuis mars 2026</p>
+        <p>Jeu coopératif en 2D vu de dessus : éclairage dynamique, navigation de l'IA, contours par shader, multijoueur ENet.</p>
+        <p class="tags"><span>Godot 4</span><span>GDScript</span><span>ENet</span><span>Shaders</span></p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="body">
+        <h3>Bridge Heroes</h3>
+        <p class="meta">Roblox · en développement</p>
+        <p>Jeu coopératif à 3 joueurs : architecture serveur, systèmes de combat, rôles Tank, DPS et Support, optimisation mobile.</p>
+        <p class="tags"><span>Roblox</span><span>Luau</span><span>Mobile</span></p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="body">
+        <h3>Zombrigade</h3>
+        <p class="meta">Prototype mobile</p>
+        <p>Prototype de jeu mobile d'action-survie : vagues d'ennemis, ergonomie mobile.</p>
+        <p class="tags"><span>Godot 4</span><span>Rust</span><span>Mobile</span></p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="body">
+        <h3>Afterload</h3>
+        <p class="meta">Prototype de test · Godot</p>
+        <p>Prototype de RPG mobile isométrique dans un univers post-apocalyptique original : combat au tour par tour et temps réel avec pause.</p>
+        <p class="tags"><span>Godot</span><span>GDScript typé</span><span>Mobile</span></p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="body">
+        <h3>Simulation de foule</h3>
+        <p class="meta">C++ · SDL 3</p>
+        <p>Moteur de simulation de dizaines de milliers d'agents : navigation autonome, grille spatiale.</p>
+        <p class="tags"><span>C++</span><span>SDL 3</span></p>
+      </div>
+    </article>
+  </div>
+
+  <h2>Code sur GitHub</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="body">
+        <h3>SnowFlakes Simulation 2D</h3>
+        <p class="meta">C++ · raylib · exercice d'optimisation</p>
+        <p>Simulation de flocons en 2D : de 5 000 particules au départ à plus de 500 000 en mode Release, grâce au pooling d'objets et à la réduction des allocations.</p>
+        <p class="tags"><span>C++</span><span>raylib</span><span>Optimisation</span></p>
+        <p class="more"><a href="https://github.com/n-larralde/SnowFlakes-Simulation-2D" target="_blank" rel="noopener">Voir le code</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="parcours" class="band alt">
+  <div class="wrap">
+    <h2>Parcours</h2>
+    <ol class="timeline">
+      <li><span class="when">2024 – 2026</span><span class="what"><b>Orka Games</b>, Montréal · Programmeur Unreal</span></li>
+      <li><span class="when">2023 – 2024</span><span class="what"><b>Triple Boris</b>, Varennes · Programmeur Unity</span></li>
+      <li><span class="when">2023</span><span class="what"><b>WB Games Montréal</b> · Programmeur d'outils (stage)</span></li>
+      <li><span class="when">2022 – 2023</span><span class="what"><b>AEC Programmeur de jeux vidéo</b>, Collège de Bois-de-Boulogne</span></li>
+      <li><span class="when">2020 – 2022</span><span class="what"><b>GlobalStep</b>, Montréal · Testeur localisation senior (titres AAA)</span></li>
+      <li><span class="when">2016 – 2019</span><span class="what"><b>Propriétaire-gérant</b> d'un commerce de détail, France</span></li>
+      <li><span class="when">2009 – 2016</span><span class="what"><b>Technicien et développeur web</b>, France (Corexpert, Tecknicod)</span></li>
+      <li><span class="when">2008 – 2009</span><span class="what"><b>DUT Informatique et Licence pro Systèmes informatiques et logiciels</b>, IUT de Bayonne</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="competences" class="wrap">
+  <h2>Compétences</h2>
+  <div class="skills">
+    <div><h3>Moteurs et langages</h3><p class="tags"><span>Unreal Engine 5</span><span>Unity</span><span>Godot 4</span><span>C++</span><span>C#</span><span>JavaScript</span><span>GDScript</span><span>Luau</span></p></div>
+    <div><h3>Outils et pipeline</h3><p class="tags"><span>.NET</span><span>WPF/XAML</span><span>TeamCity</span><span>CI/CD</span><span>Git</span><span>Perforce</span><span>Jira</span><span>Visual Studio</span></p></div>
+    <div><h3>Systèmes</h3><p class="tags"><span>Client-serveur</span><span>API REST</span><span>Gestion mémoire</span><span>Multithreading</span><span>Optimisation temps réel</span></p></div>
+    <div><h3>Langues</h3><p class="tags"><span>Français (langue maternelle)</span><span>Anglais professionnel</span></p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="band contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Je cherche un poste de développeur en jeu vidéo ou en outils temps réel à Montréal.</p>
+    <ul class="contact-list">
+      <li><span>Courriel</span><a href="mailto:nicolas.pascal.larralde@gmail.com">nicolas.pascal.larralde@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/nicolas-larralde/" target="_blank" rel="noopener">linkedin.com/in/nicolas-larralde</a></li>
+      <li><span>GitHub</span><a href="https://github.com/n-larralde" target="_blank" rel="noopener">github.com/n-larralde</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
