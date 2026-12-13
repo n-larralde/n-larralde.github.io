@@ -567,3 +567,33 @@ body.playing .side{display:none}
 .tile .art.has-clip video.clip{opacity:1}
 .tile .art.has-clip>.art-word,.tile .art.has-clip>.l{visibility:hidden}
 .tile .art::after{z-index:2}
+/* v16 : fiche centrée (aussi sur mobile), croix fixe en haut à droite, seul le contenu défile */
+.sheet{top:50%;left:50%;right:auto;bottom:auto;width:min(720px,calc(100vw - 24px));transform:translate(-50%,-50%);
+  max-height:88vh;max-height:calc(100dvh - 32px);overflow:hidden;display:flex;flex-direction:column;padding:0;border-bottom:1px solid var(--accent2)}
+@media(max-width:759px){.sheet{max-height:82vh;max-height:calc(100dvh - 170px)}}
+#fiche-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 20px}
+#fiche-body>h3:first-child{padding-right:56px}
+#fiche-body .media{margin-right:0}
+#fiche-body .role{color:var(--muted)}
+/* fiche compacte sur téléphone : image plus basse, texte resserré, sans défilement dans la plupart des cas */
+@media(max-width:759px){
+  #fiche-body .media{aspect-ratio:2/1;margin-bottom:10px}
+  #fiche-body h3{font-size:28px}
+  #fiche-body .meta{font-size:13px;margin:4px 0 8px}
+  #fiche-body p,#fiche-body li{font-size:15px;line-height:1.42}
+  #fiche-body p{margin:0 0 8px}
+  #fiche-body ul{margin:0 0 8px;padding-left:18px}
+  #fiche-body li{margin-bottom:3px}
+  #fiche-body .tags{margin-bottom:6px}
+}
+/* notifications compactes quand une fiche est ouverte : elles tiennent sous la fiche */
+dialog .toast{padding:6px 10px}
+dialog .toast>div>span:last-child{display:none}
+dialog .toast .medal{width:32px;height:32px;font-size:15px}
+.sheet>.close{position:absolute;top:8px;right:8px;float:none;margin:0;z-index:5;background:var(--panel2);border:2px solid var(--accent2);box-shadow:3px 3px 0 #000}
+/* coins de sélection : plus loin du texte des cartes de parcours */
+.tile::before{top:4px;left:4px}.tile::after{bottom:4px;right:4px}
+.tiles.path .year{padding:20px 16px 0}
+/* fiche personnage : libellé au-dessus de la valeur, plus d'air */
+.stats{gap:9px}
+.stats div,.stats div:nth-child(n){grid-template-columns:minmax(0,1fr);gap:1px}

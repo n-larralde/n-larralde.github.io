@@ -128,7 +128,7 @@ window.T = window.T || (f => f);
     if (from) from.classList.add('sel');
     play('select');
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-    dlg.querySelector('.sheet').scrollTop = 0;
+    body.scrollTop = 0;
     history.replaceState(null, '', '#' + id);
     document.dispatchEvent(new CustomEvent('game:card', { detail: id }));
   };
@@ -558,7 +558,7 @@ window.T = window.T || (f => f);
   };
   document.addEventListener('pointerdown', () => { if (gpEl) { gpEl.classList.remove('gp'); gpEl = null; } });
   const gpMove = (dx, dy) => {
-    if (dlg.open && dy) { dlg.querySelector('.sheet').scrollBy({ top: dy * 160, behavior: calm ? 'auto' : 'smooth' }); return; }
+    if (dlg.open && dy) { document.getElementById('fiche-body').scrollBy({ top: dy * 160, behavior: calm ? 'auto' : 'smooth' }); return; }
     const list = targets();
     if (!list.length) return;
     const cur = list.includes(document.activeElement) ? document.activeElement : null;
