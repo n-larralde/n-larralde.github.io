@@ -31,18 +31,33 @@
   document.body.classList.add('playing', 'booting');
 
   const TOP = 86, BOTTOM = 150;
-  let W = 0, H = 0, dpr = 1, cell = 28, cols = 10, rows = 10, ox = 0, oy = 0;
+  let W = 0, H = 0, dpr = 1, cell = 28, cols = 10, rows = 10, ox = 0, oy = 0, desk = false;
+  const ui = boot.querySelector('.boot-ui');
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cell = Math.round(Math.max(22, Math.min(34, Math.min(W, H) / 15)));
-    cols = Math.max(8, Math.floor((W - 16) / cell));
-    rows = Math.max(6, Math.floor((H - TOP - BOTTOM) / cell));
-    ox = Math.round((W - cols * cell) / 2);
-    oy = TOP + Math.round((H - TOP - BOTTOM - rows * cell) / 2);
+    desk = W >= 760;
+    if (desk) {
+      // sur PC : terrain plus petit, regroupé avec la consigne et la barre au milieu de l'écran
+      cell = 28;
+      cols = Math.max(8, Math.floor(Math.min(W - 16, 672) / cell));
+      rows = Math.max(6, Math.floor(Math.min(H - TOP - BOTTOM, 420) / cell));
+      const fh = rows * cell, total = 70 + fh + 24 + 130;
+      ox = Math.round((W - cols * cell) / 2);
+      oy = Math.round(Math.max(TOP, (H - total) / 2 + 70));
+      hint.style.top = Math.max(14, oy - 70) + 'px';
+      ui.style.top = (oy + fh + 24) + 'px'; ui.style.bottom = 'auto';
+    } else {
+      cell = Math.round(Math.max(22, Math.min(34, Math.min(W, H) / 15)));
+      cols = Math.max(8, Math.floor((W - 16) / cell));
+      rows = Math.max(6, Math.floor((H - TOP - BOTTOM) / cell));
+      ox = Math.round((W - cols * cell) / 2);
+      oy = TOP + Math.round((H - TOP - BOTTOM - rows * cell) / 2);
+      hint.style.top = ui.style.top = ui.style.bottom = '';
+    }
     if (snake) snake.forEach(s => { s.x = ((s.x % cols) + cols) % cols; s.y = ((s.y % rows) + rows) % rows; });
     if (food) food.forEach(f => { f.x = Math.min(f.x, cols - 2); f.y = Math.min(f.y, rows - 2); });
   };
@@ -65,11 +80,23 @@
   }
 
   // ---------- commandes ----------
-  let lastInput = performance.now(), auto = false;
+  // le chargement part tout seul ; toucher la zone de jeu ou une flèche donne la main au visiteur
+  let lastInput = performance.now(), auto = true, autoMs = 35;
+  // vitesse du pilote : finir les lettres restantes en 4 s environ (5 s avec la fin)
+  const pathLen = () => {
+    let h = snake[0], left = food.slice(), n = 0;
+    while (left.length) {
+      let bi = 0, bd = 1e9;
+      left.forEach((f, i) => { const d = Math.abs(f.x - h.x) + Math.abs(f.y - h.y); if (d < bd) { bd = d; bi = i; } });
+      n += bd + 1; h = left.splice(bi, 1)[0];
+    }
+    return Math.max(1, n);
+  };
   const setHint = () => {
+    if (auto) autoMs = Math.max(15, Math.min(80, 3900 / pathLen()));
     hint.innerHTML = auto
-      ? T('<b>Démo</b> · Flèches ou toucher l\'écran pour prendre la main', '<b>Demo</b> · Use the arrow keys or tap the screen to take over')
-      : T('Guidez le serpent et mangez les lettres pour charger le site<small>Flèches du clavier · ou touchez l\'écran là où il doit aller</small>', 'Steer the snake and eat the letters to load the site<small>Arrow keys · or tap the screen where it should go</small>');
+      ? T('<b>Chargement</b> · Touchez la zone de jeu ou utilisez les flèches pour jouer', '<b>Loading</b> · Tap the play area or use the arrow keys to play')
+      : T('<b>À vous de jouer !</b> Mangez les lettres pour charger le site<small>Flèches du clavier · ou touchez là où le serpent doit aller</small>', '<b>Your turn!</b> Eat the letters to load the site<small>Arrow keys · or tap where the snake should go</small>');
     boot.classList.toggle('auto', auto);
   };
   setHint();
@@ -123,11 +150,12 @@
   };
 
   // ---------- boucle ----------
-  const stepMs = () => auto ? 125 : 190;
+  // sans joueur : pilote automatique très rapide pour finir le chargement vite
+  const stepMs = () => auto ? autoMs : (desk ? 150 : 190);
   let acc = 0, last = performance.now(), raf = 0, t = 0, lastStep = 0;
   const step = () => {
     lastStep = performance.now();
-    if (performance.now() - lastInput > 3500 && !auto && !ended) { auto = true; setHint(); }
+    if (performance.now() - lastInput > 4000 && !auto && !ended) { auto = true; setHint(); }
     if (auto) dir = autoDir();
     else if (queue.length) dir = queue.shift();
     prev = snake.map(s => ({ ...s }));
@@ -143,7 +171,7 @@
       const p = Math.round(eaten / N * 100);
       bar.style.width = p + '%'; pct.textContent = p + ' %';
       sfx(eaten === N ? 'fanfare' : 'select');
-      if (eaten === N) { ended = true; boot.classList.add('full'); setTimeout(() => finish(false), 900); }
+      if (eaten === N) { ended = true; boot.classList.add('full'); setTimeout(() => finish(false), auto ? 500 : 900); }
     }
   };
 
