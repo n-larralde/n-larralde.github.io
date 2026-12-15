@@ -349,6 +349,19 @@ window.T = window.T || (f => f);
   const xpLeft = document.getElementById('xp-left');
   const replay = document.getElementById('replay');
   const pieceSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#33ff66" stroke="#2a1600" stroke-width="1.4" d="M5 3h14v14l-2 2v2H7v-2l-2-2z"/><rect x="8" y="6" width="8" height="6" rx="1" fill="#33ff66" stroke="#2a1600" stroke-width="1"/><path d="M9 17v3M12 17v3M15 17v3" stroke="#2a1600" stroke-width="1.4"/></svg>';
+  // ramassage automatique : une pièce qui entre à l'écran (moitié visible) est ramassée
+  let autoReady = !window.__booting;
+  const waiting = [];
+  const seeIO = 'IntersectionObserver' in window ? new IntersectionObserver(en => {
+    for (const e of en) {
+      if (!e.isIntersecting) continue;
+      seeIO.unobserve(e.target);
+      const b = e.target;
+      setTimeout(() => { if (b.isConnected) collect(b.dataset.piece, b); }, 250);
+    }
+  }, { threshold: 0.5 }) : null;
+  const watchPiece = b => { if (seeIO) { if (autoReady) seeIO.observe(b); else waiting.push(b); } };
+  if (!autoReady) document.addEventListener('boot:done', () => { autoReady = true; waiting.splice(0).forEach(watchPiece); }, { once: true });
   const makePiece = id => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'piece'; b.dataset.piece = id;
@@ -382,15 +395,17 @@ window.T = window.T || (f => f);
 
   // pièces cachées dans la page
   const lastQuest = document.querySelector('.quests .quest:last-child');
-  if (lastQuest && !pieces.includes('k-quest')) lastQuest.append(makePiece('k-quest'));
+  if (lastQuest && !pieces.includes('k-quest')) { const b = makePiece('k-quest'); lastQuest.append(b); watchPiece(b); }
   const lastBag = document.querySelector('.bags .bag:last-child .slots');
   if (lastBag && !pieces.includes('k-inv')) {
     const li = document.createElement('li');
     li.className = 'slot secret';
-    li.append(makePiece('k-inv'));
+    const b = makePiece('k-inv');
+    li.append(b);
     const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = '???';
     li.append(nm);
     lastBag.append(li);
+    watchPiece(b);
   }
 
   // écran de fin et jeu bonus
@@ -474,11 +489,13 @@ window.T = window.T || (f => f);
     if (g && art && !pieces.includes(g)) {
       const box = document.createElement('div');
       box.className = 'piece-find';
-      box.append(makePiece(g));
+      const b = makePiece(g);
+      box.append(b);
       const p = document.createElement('p');
-      p.textContent = T('Une pièce de cartouche ! Touchez-la pour la ramasser.', 'A cartridge piece! Tap it to pick it up.');
+      p.textContent = T('Une pièce de cartouche !', 'A cartridge piece!');
       box.append(p);
       art.append(box);
+      watchPiece(b);
     }
   });
   document.addEventListener('game:video', () => unlock('cine'));
