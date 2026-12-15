@@ -156,7 +156,7 @@ window.T = window.T || (f => f);
   // Lien direct vers une fiche (#p-smurfs, etc.)
   const fromHash = () => {
     const id = location.hash.slice(1);
-    if (id.startsWith('p-')) open(id, document.querySelector('[data-open="' + id + '"]'));
+    if (id.startsWith('p-')) open(id, document.querySelector('[data-open="' + CSS.escape(id) + '"]'));
   };
   fromHash();
 
